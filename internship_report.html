@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Internship Report — Nageshwaran K</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+    :root {
+      /* Grey background + Black font monochrome theme */
+      --bg: #d4d7dc;
+      --paper: #e6e8ec;
+      --surface: #dcdfe5;
+      --surface-alt: #cfd3da;
+      --border: #aeb4be;
+      --text: #141414;
+      --text-muted: #2f2f2f;
+      --title: #000000;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14.5px;
+      padding-bottom: 48px;
+    }
+
+    /* ===== TOP ACTION TOOLBAR ===== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: #dcdfe5;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .toolbar__title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar__badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #cfd3da;
+      color: #000000;
+      border: 1px solid #111111;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 8px;
+      border: 1.5px solid #000000;
+      background: #000000;
+      color: #e6e8ec;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #222222;
+      border-color: #222222;
+    }
+
+    /* ===== MAIN REPORT SHEET ===== */
+    .report {
+      max-width: 920px;
+      margin: 28px auto 0;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cover {
+      padding: 36px 44px 28px;
+      background: linear-gradient(180deg, #cfd3da 0%, #dcdfe5 100%);
+      color: #000000;
+      border-bottom: 2px solid #000000;
+    }
+
+    .cover__org {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #222222;
+      margin-bottom: 8px;
+    }
+
+    .cover__title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    .cover__subtitle {
+      font-size: 14.5px;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    .cover__pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e6e8ec;
+      border: 1px solid #333333;
+      color: #000000;
+    }
+
+    .content {
+      padding: 34px 44px 42px;
+    }
+
+    /* ===== QUICK NAV ===== */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 28px;
+    }
+
+    .toc a {
+      font-size: 12px;
+      font-weight: 500;
+      color: #111111;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    /* ===== HEADINGS & TEXT ===== */
+    section {
+      margin-bottom: 30px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #000000;
+      padding-bottom: 7px;
+      border-bottom: 2px solid #000000;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #000000;
+      margin: 18px 0 8px;
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      margin: 12px 0 6px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #111111;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 6px 0 14px 20px;
+      color: #111111;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    a {
+      color: #000000;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      opacity: 0.72;
+    }
+
+    /* ===== TABLES ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--paper);
+      color: #000000;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: #000000;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* ===== DAY BLOCKS ===== */
+    .day-block {
+      border: 1.5px solid #9aa1ad;
+      border-radius: var(--radius);
+      background: var(--paper);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .day-block__head {
+      padding: 12px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1.5px solid #9aa1ad;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-block__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000000;
+      margin: 0;
+    }
+
+    .day-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e6e8ec;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    .day-block__body {
+      padding: 18px 22px;
+    }
+
+    /* ===== PROJECT CARDS ===== */
+    .project-card {
+      border: 1.5px solid #8d94a0;
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      background: var(--surface);
+      margin-top: 14px;
+    }
+
+    .project-card__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #6d7480;
+    }
+
+    .project-card__title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #000000;
+      margin: 0;
+    }
+
+    .project-card__tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #000000;
+      color: #e6e8ec;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-left: 3.5px solid #000000;
+      background: var(--paper);
+      font-size: 13.5px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 720px) {
+      .cover, .content {
+        padding: 24px 20px;
+      }
+      .cover__title {
+        font-size: 22px;
+      }
+      .toolbar {
+        padding: 10px 14px;
+      }
+      .report {
+        margin: 12px 10px 0;
+      }
+    }
+
+    /* ===== PRINT / PDF ===== */
+    @page {
+      size: A4;
+      margin: 14mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: var(--bg) !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 11.5px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar, .toc {
+        display: none !important;
+      }
+      .report {
+        max-width: 100% !important;
+        margin: 0 !important;
+        border: 1px solid #9aa1ad !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .cover {
+        padding: 24px 28px 18px !important;
+      }
+      .content {
+        padding: 20px 24px 22px !important;
+      }
+      .day-block, .project-card, .table-wrap, .note {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar__title">
+      Web Development Internship Report
+      <span class="toolbar__badge">21/12/2026 – 23/12/2026</span>
+    </div>
+    <button type="button" class="btn" onclick="window.print()">
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <main class="report">
+    <header class="cover">
+      <div class="cover__org">ESEC Innovation &amp; Incubation Foundation (ESEC-IIF)</div>
+      <h1 class="cover__title">Web Development Internship Report</h1>
+      <p class="cover__subtitle">
+        A summary of what I learned and built during my 3-day web development internship — starting from
+        HTML, CSS, and JavaScript basics, learning Git and GitHub, and building a basic HTML website
+        along with my personal portfolio and resume site.
+      </p>
+      <div class="cover__pills">
+        <span class="pill">Nageshwaran K</span>
+        <span class="pill">B.Tech IT (2025–2029)</span>
+        <span class="pill">Erode Sengunthar Engineering College</span>
+        <span class="pill">21/12/2026 – 23/12/2026</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="toc" aria-label="Report sections">
+        <a href="#details">Details</a>
+        <a href="#about">About the Internship</a>
+        <a href="#day1">Day 1</a>
+        <a href="#day2">Day 2</a>
+        <a href="#day3">Day 3 (My Projects)</a>
+        <a href="#tools">Tools Used</a>
+        <a href="#takeaways">What I Learned</a>
+        <a href="#next">Conclusion</a>
+      </nav>
+
+      <!-- STUDENT & INTERNSHIP DETAILS -->
+      <section id="details">
+        <h2>Internship Details</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <th style="width: 28%;">Name</th>
+                <td><strong>Nageshwaran K</strong></td>
+              </tr>
+              <tr>
+                <th>Department &amp; Year</th>
+                <td>B.Tech Information Technology (2025–2029)</td>
+              </tr>
+              <tr>
+                <th>College</th>
+                <td>Erode Sengunthar Engineering College (ESEC)</td>
+              </tr>
+              <tr>
+                <th>Conducted By</th>
+                <td>ESEC Innovation &amp; Incubation Foundation (ESEC-IIF)</td>
+              </tr>
+              <tr>
+                <th>Duration</th>
+                <td>3 Days — 21/12/2026 to 23/12/2026</td>
+              </tr>
+              <tr>
+                <th>Projects I Created</th>
+                <td>
+                  1. Basic HTML Website (Doctor Doom)<br />
+                  2. Personal Portfolio &amp; Printable Resume Website
+                </td>
+              </tr>
+              <tr>
+                <th>GitHub</th>
+                <td><a href="https://github.com/nageshwaranvj2007" target="_blank" rel="noopener">github.com/nageshwaranvj2007</a></td>
+              </tr>
+              <tr>
+                <th>Portfolio Repo</th>
+                <td><a href="https://github.com/nageshwaranvj2007/Nageshwaran-Portfolio" target="_blank" rel="noopener">github.com/nageshwaranvj2007/Nageshwaran-Portfolio</a></td>
+              </tr>
+              <tr>
+                <th>Contact</th>
+                <td>nageshwaranvj2007@gmail.com &nbsp;|&nbsp; +91 86108 76227</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+      <section id="about">
+        <h2>About the Internship</h2>
+        <p>
+          I attended the 3-day Web Development Internship organized by ESEC-IIF from 21/12/2026 to 23/12/2026.
+          Before this internship, I mostly had an idea of how websites look from a user's side, so I wanted
+          to learn how they are actually built from scratch using code and put online.
+        </p>
+        <p>
+          The sessions moved step by step. First, I learned the basics of the web along with HTML, CSS, and
+          JavaScript. On the second day, I got comfortable with Git and GitHub so I could save my work properly
+          and host it online. By the final day, I put everything together into two projects I made myself:
+          a simple Doctor Doom web page and my own personal portfolio website with a printable resume.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">Day</th>
+                <th style="width: 18%;">Date</th>
+                <th>What I Focused On</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Day 1</strong></td>
+                <td>21/12/2026</td>
+                <td>How the web works, HTML tags, CSS styling, and basic JavaScript</td>
+              </tr>
+              <tr>
+                <td><strong>Day 2</strong></td>
+                <td>22/12/2026</td>
+                <td>Using Git locally and pushing my project to GitHub for hosting</td>
+              </tr>
+              <tr>
+                <td><strong>Day 3</strong></td>
+                <td>23/12/2026</td>
+                <td>Finishing and checking both projects — the Doctor Doom website and my portfolio site</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DAILY LOG -->
+      <section id="logs" class="page-break">
+        <h2>Daily Report</h2>
+
+        <!-- DAY 1 -->
+        <article class="day-block" id="day1">
+          <div class="day-block__head">
+            <h3 class="day-block__title">Day 1 — Web Basics, HTML, CSS &amp; JavaScript</h3>
+            <span class="day-tag">21/12/2026</span>
+          </div>
+          <div class="day-block__body">
+            <p>
+              The first day covered the foundations of web development. Even though some terms like the Internet
+              and World Wide Web sound like the same thing, I learned the clear difference between them: the
+              Internet is the global network of computers, while the WWW is the service we open in a browser
+              to visit websites.
+            </p>
+            <p>
+              We also looked at the difference between a normal informational website (like a college site),
+              a web application (like Gmail or online banking), and an e-commerce website (like Amazon or Flipkart),
+              plus how a browser sends a request to a server, fetches data from a database if needed, and displays
+              the page. The session compared no-code website builders (Wix, WordPress, Squarespace, Webflow) with
+              coding a website directly in VS Code using HTML, CSS, and JavaScript.
+            </p>
+
+            <h4>What I practiced on Day 1</h4>
+            <ul>
+              <li><strong>HTML structure:</strong> Setting up a basic page with headings, paragraphs, line breaks, images, and clickable links (regular web links, phone call links, and email links).</li>
+              <li><strong>CSS styling:</strong> Connecting styles to HTML, picking readable fonts (like Poppins), using colors and spacing properly, and working with Grid/Flexbox so pages look neat on both phones and laptops. I also learned about CSS variables for switching between dark and light themes and print styles for saving a page as a PDF.</li>
+              <li><strong>JavaScript basics:</strong> Selecting page elements, handling clicks and scrolling, opening/closing a mobile menu, keeping track of which section is currently on screen, saving theme preference in the browser, and adding subtle reveal animations when scrolling down.</li>
+            </ul>
+
+            <div class="note">
+              By the end of Day 1, I started building my first simple HTML web page about Doctor Doom to try out the tags I had just learned.
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 2 -->
+        <article class="day-block" id="day2">
+          <div class="day-block__head">
+            <h3 class="day-block__title">Day 2 — Git &amp; GitHub</h3>
+            <span class="day-tag">22/12/2026</span>
+          </div>
+          <div class="day-block__body">
+            <p>
+              On the second day, I learned how to manage my code using Git and GitHub instead of just keeping
+              copies on my laptop. It made a lot of sense why developers use it — every change is saved with a
+              message, unwanted temporary files can be ignored, and pushing to GitHub makes the project easy to
+              share or host through GitHub Pages.
+            </p>
+
+            <h4>Steps I followed</h4>
+            <ul>
+              <li>Started a Git repository on my system using the <code>main</code> branch.</li>
+              <li>Added ignore rules so unnecessary system files and duplicate backup copies are not uploaded.</li>
+              <li>Committed my portfolio and resume project with a clear message describing that it was prepared for GitHub Pages.</li>
+              <li>Cleaned up the repository contents and connected it to my GitHub remote at <a href="https://github.com/nageshwaranvj2007/Nageshwaran-Portfolio" target="_blank" rel="noopener">github.com/nageshwaranvj2007/Nageshwaran-Portfolio</a>.</li>
+            </ul>
+
+            <div class="note">
+              Day 2 gave me hands-on practice with the actual Git workflow instead of only memorizing commands.
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 3 -->
+        <article class="day-block page-break" id="day3">
+          <div class="day-block__head">
+            <h3 class="day-block__title">Day 3 — Projects I Created</h3>
+            <span class="day-tag">23/12/2026</span>
+          </div>
+          <div class="day-block__body">
+            <p>
+              On Day 3, I focused on finishing and going through both projects I created during the internship.
+              They show how I went from writing a simple single-page HTML site to putting together a full personal
+              portfolio and resume.
+            </p>
+
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+              <div class="project-card__head">
+                <h4 class="project-card__title">1. Basic Website — Doctor Doom</h4>
+                <span class="project-card__tag">HTML Project</span>
+              </div>
+              <p>
+                This is the simple webpage I built to practice core HTML tags. I chose Doctor Doom as the topic
+                so it would be fun to write content for while testing headings, paragraphs, images, and different
+                types of links.
+              </p>
+              <ul>
+                <li>Set up the page layout with a title, three levels of headings (main title, subtitle, and powers section), and a short paragraph about the character formatted with line breaks.</li>
+                <li>Added an image slot for a banner graphic.</li>
+                <li>Included three kinds of links: a YouTube link to learn more, a telephone link, and a mail link for enquiries.</li>
+                <li>Positioned the links on the page using centered and right-aligned sections.</li>
+              </ul>
+              <div class="note">
+                <strong>What I want to improve next:</strong> I created a blank stylesheet placeholder for this page, so my next step is to actually style it with CSS, replace the older alignment tags with Flexbox/text alignment, put the banner image back using a relative path with proper alt text, and fix a couple of small typos in the text.
+              </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+              <div class="project-card__head">
+                <h4 class="project-card__title">2. Personal Portfolio &amp; Printable Resume Website</h4>
+                <span class="project-card__tag">Portfolio Project</span>
+              </div>
+              <p>
+                My main project is my personal portfolio website (<a href="https://github.com/nageshwaranvj2007/Nageshwaran-Portfolio" target="_blank" rel="noopener">view on GitHub</a>)
+                paired with a separate printable resume page. I wanted it to look clean and simple, so I went with a
+                black-and-grey monochrome theme with a subtle frosted glass feel, plus a working dark and light mode toggle.
+                Everything was built using plain HTML, CSS, and JavaScript without any heavy frameworks.
+              </p>
+
+              <h4>Sections I included in the portfolio</h4>
+              <ul>
+                <li><strong>Home &amp; Navigation:</strong> Sticky top bar with quick section links, a mobile drawer menu, theme switch button, my intro, a link to my resume, social links, and my portrait inside a custom SVG frame.</li>
+                <li><strong>About &amp; Skills:</strong> A short intro about myself with quick stats (projects, CGPA, NPTEL Cloud score, and certificates), followed by my skills (web design, Python, cloud computing, databases, debugging, English, and Tamil).</li>
+                <li><strong>What I Do &amp; Journey:</strong> Four cards highlighting what I work on — web development, Python &amp; cloud, databases &amp; debugging, and AI prompting — along with my B.Tech IT education at ESEC, Higher Secondary details, and Multimedia Intern experience.</li>
+                <li><strong>Recent Projects:</strong> Showcased my Trip Advisor website and Restaurant Management website with custom inline SVG illustrations and hover details.</li>
+                <li><strong>Certificates &amp; Contact:</strong> Nine cards covering my certifications and events (NPTEL Cloud Computing Elite + Silver, NPTEL IIT Madras Python for Data Science, CRYOSAT ’26 paper presentation, Cisco, HP LIFE, HRCalcy, Google Gemini Certified Student, and a VFX workshop), plus clickable contact cards and a scroll-to-top button.</li>
+              </ul>
+
+              <h4>Features I added with CSS and JavaScript</h4>
+              <ul>
+                <li>Dark and light theme switching that remembers your choice even after refreshing the page.</li>
+                <li>Responsive layout that adjusts smoothly across mobile phones, tablets, and desktop screens, plus a collapsible menu on smaller screens.</li>
+                <li>Sticky header blur while scrolling, automatic active-link highlighting for the section you're viewing, and gentle scroll-reveal animations that respect reduced-motion settings.</li>
+                <li>A separate two-column printable resume page with a matching theme, no photo, and a toolbar (hidden when printing) that lets visitors switch themes, jump back to the portfolio, or print/save it straight to PDF.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TOOLS USED -->
+      <section id="tools">
+        <h2>Tools &amp; Technologies Used</h2>
+        <ul>
+          <li><strong>HTML5:</strong> Page structure, headings, links, semantic layout, and inline SVG graphics.</li>
+          <li><strong>CSS3:</strong> Custom variables, Flexbox and Grid, frosted glass effects, dark/light themes, media queries, animations, and print styles.</li>
+          <li><strong>JavaScript:</strong> Click and scroll events, mobile menu handling, theme saving in local storage, and scroll-reveal animations.</li>
+          <li><strong>Fonts &amp; Icons:</strong> Poppins (Google Fonts) and RemixIcon.</li>
+          <li><strong>Other Tools:</strong> Visual Studio Code, Git, GitHub, and GitHub Pages.</li>
+        </ul>
+      </section>
+
+      <!-- LEARNINGS -->
+      <section id="takeaways">
+        <h2>What I Learned</h2>
+        <ul>
+          <li>How the different pieces of a website — browser, server, database, HTML, CSS, and JavaScript — actually fit together.</li>
+          <li>How to design a full dark-and-light responsive site using just CSS variables and plain JavaScript instead of relying on templates or frameworks.</li>
+          <li>How small details like accessibility labels, mobile menus, reduced-motion preferences, and print-friendly layouts make a site feel finished.</li>
+          <li>How to organize a project in Git, ignore unnecessary files, commit changes cleanly, and prepare a site for GitHub Pages.</li>
+          <li>Looking back at both projects side by side, I can clearly see how much I improved between my first simple Doctor Doom HTML page and my complete portfolio site.</li>
+        </ul>
+      </section>
+
+      <!-- CONCLUSION -->
+      <section id="next">
+        <h2>Conclusion &amp; What I Plan to Do Next</h2>
+        <p>
+          Even though the internship was just three days (21/12/2026 to 23/12/2026), it gave me a solid start in
+          building real web pages on my own. Instead of just watching slides, I came out with two projects I built
+          myself — the basic Doctor Doom HTML website and my personal portfolio and resume site that I can actually
+          share with others.
+        </p>
+        <p>
+          Going forward, I plan to finish styling the Doctor Doom page and fix its missing image and small typos,
+          add a short project overview and live link to my portfolio repository, include a working contact form,
+          and move my portrait image out of the HTML into a regular compressed image so the page loads faster.
+        </p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
